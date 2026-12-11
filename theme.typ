@@ -9,6 +9,44 @@
 #let heading-font = "Alfa Slab One"
 #let body-font = "Roboto Mono"
 
+#let hidden-header(self) = {
+  // Use only this slide's headings, so untitled slides don't inherit a title.
+  let headings = self.at("headings", default: ()).filter(it => it.depth == 1)
+  if headings != () {
+    text(
+      font: heading-font,
+      size: 28pt,
+      fill: heading-red,
+      utils.display-current-heading(level: 1),
+    )
+  }
+}
+
+#let hidden-slide(
+  config: (:),
+  repeat: auto,
+  setting: body => body,
+  composer: auto,
+  ..bodies,
+) = touying-slide-wrapper(self => {
+  let self = utils.merge-dicts(self, config)
+  let header = utils.call-or-display(self, self.page.header)
+  let margin = self.page.margin
+  if header == [] {
+    // Keep a normal inset when there is no title to reserve space for.
+    margin = if type(margin) == dictionary { margin } else { (rest: margin) }
+    margin += (top: 32pt)
+  }
+  touying-slide(
+    self: self,
+    config: config-page(header: header, margin: margin),
+    repeat: repeat,
+    setting: setting,
+    composer: composer,
+    ..bodies,
+  )
+})
+
 #let hidden-theme(..options, body) = {
   show: touying-slides.with(
     config-page(
@@ -16,16 +54,11 @@
       height: slide-height,
       margin: (left: 32pt, right: 32pt, top: 102pt, bottom: 35pt),
       fill: white,
-       header: self => text(
-          font: heading-font,
-          size: 28pt,
-          fill: heading-red,
-          utils.display-current-heading(level: 1),
-        ),
-
+      header: hidden-header,
     ),
     config-common(
       slide-level: 1,
+      slide-fn: hidden-slide,
       zero-margin-header: false,
       zero-margin-footer: false,
     ),
@@ -46,3 +79,4 @@
 #let heading-text(size, body) = baseline-text(
   text(font: heading-font, size: size, fill: heading-red, body),
 )
+

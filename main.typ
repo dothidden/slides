@@ -3,6 +3,8 @@
 
 #show: hidden-theme
 
-= .hidden Slides template
+// = Something here
 
-Lorem ipsum dolor sit amet
+\> Lorem ipsum dolor sit amet
+
+\> Nothing here
