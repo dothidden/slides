@@ -16,6 +16,13 @@
       height: slide-height,
       margin: (left: 32pt, right: 32pt, top: 102pt, bottom: 35pt),
       fill: white,
+       header: self => text(
+          font: heading-font,
+          size: 28pt,
+          fill: heading-red,
+          utils.display-current-heading(level: 1),
+        ),
+
     ),
     config-common(
       slide-level: 1,
@@ -35,3 +42,7 @@
   body
 }
 
+#let baseline-text(body) = text(top-edge: 0pt, bottom-edge: 0pt, body)
+#let heading-text(size, body) = baseline-text(
+  text(font: heading-font, size: size, fill: heading-red, body),
+)

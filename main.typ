@@ -4,3 +4,5 @@
 #show: hidden-theme
 
 = .hidden Slides template
+
+Lorem ipsum dolor sit amet
