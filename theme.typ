@@ -8,20 +8,27 @@
 #let number-gray = rgb("#666666")
 #let heading-font = "Alfa Slab One"
 #let body-font = "Roboto Mono"
+      
 
-#let hidden-header(self) = {
-  // Use only this slide's headings, so untitled slides don't inherit a title.
-  let headings = self.at("headings", default: ()).filter(it => it.depth == 1)
-  if headings != () {
-    text(
-      font: heading-font,
-      size: 28pt,
-      fill: heading-red,
-      utils.display-current-heading(level: 1),
-    )
-  }
-}
+// ┌─────────────────┐
+// │ Text formatting │
+// └─────────────────┘
+#let baseline-text(body) = text(top-edge: 0pt, bottom-edge: 0pt, body)
 
+#let heading-text(size, body) = baseline-text(
+  text(font: heading-font, size: size, fill: heading-red, body),
+)
+
+#let subheading-text(size, body) = baseline-text(
+  text(size: size, fill: cover-pink, body)
+)
+
+
+// ┌─────────────┐
+// │ Slide types │
+// └─────────────┘
+
+// The "normal" slide - text, pictures, the whole shebang
 #let hidden-slide(
   config: (:),
   repeat: auto,
@@ -37,6 +44,7 @@
     margin = if type(margin) == dictionary { margin } else { (rest: margin) }
     margin += (top: 32pt)
   }
+
   touying-slide(
     self: self,
     config: config-page(header: header, margin: margin),
@@ -46,6 +54,86 @@
     ..bodies,
   )
 })
+
+
+// The cover slide - first slide in the presentation
+#let title-size = 54pt
+#let title-spacing = 10pt
+#let subtitle-gap = 12pt
+#let cover-slide(
+  title,
+  subtitle: none,
+  author: none,
+) = touying-slide-wrapper(self => {
+    let page = config-page(
+      margin: 0pt,
+      background: image(
+        "assets/cover.png",
+        width: slide-width,
+        height: slide-height,
+        fit: "stretch"
+      )
+    )
+    let content = {
+      place(center + horizon, block(width: 100%, {
+        set par(spacing: title-spacing)
+        text(
+          font: heading-font,
+          size: title-size,
+          fill: heading-red,
+          top-edge: "bounds",
+          bottom-edge: "bounds",
+          title,
+        )
+
+        if subtitle != none {
+          place(
+            bottom + center,
+            dy: subtitle-gap,
+            block(height: 0pt, align(top,
+              text(
+                size: 23pt,
+                fill: cover-pink,
+                top-edge: "bounds",
+                bottom-edge: "bounds",
+                subtitle,
+              ),
+            )),
+          )
+        }
+      }))
+
+      if author != none {
+        place(
+          bottom + left,
+          dx: 32pt,
+          dy: -32pt,
+          text(
+            font: body-font,
+            size: 14pt,
+            fill: cover-pink,
+            top-edge: "bounds",
+            bottom-edge: "bounds",
+            author + " @ .hidden",
+          ),
+        )
+      }
+    }
+    touying-slide(self: self, config: page, content)
+})
+
+#let hidden-header(self) = {
+  // Use only this slide's headings, so untitled slides don't inherit a title.
+  let headings = self.at("headings", default: ()).filter(it => it.depth == 1)
+  if headings != () {
+    text(
+      font: heading-font,
+      size: 28pt,
+      fill: heading-red,
+      utils.display-current-heading(level: 1),
+    )
+  }
+}
 
 #let hidden-theme(..options, body) = {
   show: touying-slides.with(
@@ -74,9 +162,3 @@
   )
   body
 }
-
-#let baseline-text(body) = text(top-edge: 0pt, bottom-edge: 0pt, body)
-#let heading-text(size, body) = baseline-text(
-  text(font: heading-font, size: size, fill: heading-red, body),
-)
-
