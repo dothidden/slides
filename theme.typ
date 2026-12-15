@@ -8,7 +8,7 @@
 #let number-gray = rgb("#666666")
 #let heading-font = "Alfa Slab One"
 #let body-font = "Roboto Mono"
-      
+
 
 // ┌─────────────────┐
 // │ Text formatting │
@@ -22,6 +22,32 @@
 #let subheading-text(size, body) = baseline-text(
   text(size: size, fill: cover-pink, body)
 )
+
+
+// Images are positioned from the slide's top-left corner, including margins.
+// Use at the top level of a slide; later calls paint over earlier ones.
+#let fixed-image(
+  source,
+  x: 0pt,
+  y: 0pt,
+  width: auto,
+  height: auto,
+  fit: "contain",
+  alt: none,
+) = context {
+  let margin = page.margin
+  let inset(side, axis) = if type(margin) == dictionary {
+    margin.at(side, default: margin.at(axis, default: margin.at("rest", default: 0pt)))
+  } else {
+    margin
+  }
+  place(
+    top + left,
+    dx: x - inset("left", "x"),
+    dy: y - inset("top", "y"),
+    image(source, width: width, height: height, fit: fit, alt: alt),
+  )
+}
 
 
 // ┌─────────────┐
