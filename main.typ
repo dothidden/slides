@@ -215,6 +215,8 @@ templates
   \> And rotated in any direction
 ]
 
+= Steps and features
+
 = Improvements
 
 + Typst doesn't support urls for image embedding, so every image should be downloaded

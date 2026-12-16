@@ -6,6 +6,15 @@ Build with the bundled fonts:
 typst compile --font-path fonts main.typ
 ```
 
+Default slides are numbered automatically in the bottom-right corner, using the
+body font (Roboto Mono) at 14pt in gray. Numbering starts at 1 on the first default
+slide; all frames revealed with `#pause` keep that slide's number. The cover has
+no number and does not advance the count. Only `hidden-slide` adds the number
+footer. The counter advances by default (`freeze-slide-counter: false`, Touying's
+default); the cover explicitly sets `freeze-slide-counter: true`. Future special
+slide types, such as an ending slide, should also set
+`config-common(freeze-slide-counter: true)` to stay out of the count.
+
 To position text or other Typst content, import `fixed-content` from `theme.typ`.
 Coordinates `x` and `y` locate the content box's top-left corner from the slide's
 top-left corner, including margins, on a 720pt × 405pt canvas. Placed content

@@ -67,6 +67,13 @@
 // │ Slide types │
 // └─────────────┘
 
+#let hidden-footer(self) = align(right, text(
+  font: body-font,
+  size: 14pt,
+  fill: number-gray,
+  context utils.slide-counter.display("1"),
+))
+
 // The "normal" slide - text, pictures, the whole shebang
 #let hidden-slide(
   config: (:),
@@ -75,7 +82,12 @@
   composer: auto,
   ..bodies,
 ) = touying-slide-wrapper(self => {
-  let self = utils.merge-dicts(self, config)
+  // Only normal slides display numbers; pause frames share Touying's counter.
+  let self = utils.merge-dicts(
+    self,
+    config-page(footer: hidden-footer),
+    config,
+  )
   let header = utils.call-or-display(self, self.page.header)
   let margin = self.page.margin
   if header == [] {
@@ -104,6 +116,7 @@
   subtitle: none,
   author: none,
 ) = touying-slide-wrapper(self => {
+    let self = utils.merge-dicts(self, config-common(freeze-slide-counter: true))
     let page = config-page(
       margin: 0pt,
       background: image(
