@@ -67,12 +67,58 @@
 // │ Slide types │
 // └─────────────┘
 
-#let hidden-footer(self) = align(right, text(
-  font: body-font,
-  size: 14pt,
-  fill: number-gray,
-  context utils.slide-counter.display("1"),
-))
+// Store source locations separately from the citations rendered in the footer.
+#let citation-marker = "hidden-slide-citation"
+#let footer-citation-label = label("hidden-footer-citation")
+#let citation-marks() = query(label(citation-marker))
+
+#let slide-citations = context {
+  let sources = citation-marks()
+    .filter(it => it.location().page() == here().page())
+    .map(it => (key: it.value.key, supplement: it.value.supplement))
+    .dedup()
+  // Keep each citation separate: IEEE otherwise combines adjacent citations.
+  for (i, source) in sources.enumerate() {
+    if i > 0 { [ ] }
+    box([#cite(source.key, supplement: source.supplement, style: "ieee")#footer-citation-label])
+  }
+}
+
+#let hidden-footer(self) = {
+  set text(font: body-font, size: 14pt, fill: number-gray)
+  // Extra citation rows grow upward, keeping every marker inside the slide.
+  block(width: 100%, height: 4pt, place(bottom + left,
+    grid(
+      columns: (1fr, auto),
+      column-gutter: 16pt,
+      slide-citations,
+      context utils.slide-counter.display("1"),
+    ),
+  ))
+}
+
+// A breakable bibliography flows onto as many final slides as it needs. Each
+// overflow page gets the same heading and its own consecutive slide number.
+#let bibliography-slides(sources) = touying-slide-wrapper(self => context {
+  // @key only becomes a cite once Typst discovers the bibliography. References
+  // with no document label bootstrap that discovery on the first layout pass.
+  let has-source-refs = query(ref).any(it =>
+    it.form == "normal" and query(it.target).len() == 0
+  )
+  if query(cite).len() > 0 or has-source-refs {
+    touying-slide(
+      self: self,
+      config: utils.merge-dicts(
+        config-common(breakable: true),
+        config-page(header: heading-text(28pt, [Bibliography]), footer: hidden-footer),
+      ),
+      {
+        set par(leading: 5pt, spacing: 12pt)
+        std.bibliography(sources, title: none, style: "ieee")
+      },
+    )
+  }
+})
 
 // The "normal" slide - text, pictures, the whole shebang
 #let hidden-slide(
@@ -170,6 +216,15 @@
           ),
         )
       }
+      // The cover keeps its author at the left and citations at the right.
+      place(
+        bottom + right,
+        dx: -32pt,
+        dy: -32pt,
+        block(width: 50%, align(right,
+          text(font: body-font, size: 14pt, fill: number-gray, slide-citations),
+        )),
+      )
     }
     touying-slide(self: self, config: page, content)
 })
@@ -187,12 +242,17 @@
   }
 }
 
-#let hidden-theme(..options, body) = {
+#let hidden-theme(bibliography: none, ..options, body) = {
   show: touying-slides.with(
     config-page(
       width: slide-width,
       height: slide-height,
-      margin: (left: 32pt, right: 32pt, top: 102pt, bottom: 35pt),
+      margin: (
+        left: 32pt, right: 32pt, top: 102pt,
+        bottom: if bibliography == none { 35pt } else { 56pt },
+      ),
+      // Keep the footer near the edge while reserving room for two cite rows.
+      footer-descent: 100% - 24.5pt,
       fill: white,
       header: hidden-header,
     ),
@@ -207,10 +267,31 @@
       set par(leading: 12pt, spacing: 24pt)
       show link: set text(fill: rgb("#1c3aa9"))
       show link: underline
+      // Register citations silently at their source, then display them below.
+      // Covered pause content must not expose citations in an earlier frame.
+      show hide: it => {
+        show cite: source => if source.form == none { source } else {
+          cite(source.key, supplement: source.supplement, form: none)
+        }
+        it
+      }
+      show cite: it => if it.form == none or it.at("label", default: none) == footer-citation-label {
+        it
+      } else {
+        [#metadata((
+          kind: citation-marker,
+          key: it.key,
+          supplement: it.supplement,
+        ))#label(citation-marker)]
+        cite(it.key, supplement: it.supplement, form: none)
+      }
       body
     }),
     config-colors(primary: heading-red, neutral-darkest: body-gray, neutral-lightest: white),
     ..options,
   )
   body
+  if bibliography != none {
+    bibliography-slides(bibliography)
+  }
 }

@@ -6,11 +6,62 @@ Build with the bundled fonts:
 typst compile --font-path fonts main.typ
 ```
 
+To enable citations, give the theme a BibLaTeX (`.bib`) or Hayagriva
+(`.yaml`/`.yml`) bibliography file:
+
+```typst
+#import "@preview/touying:0.7.4": pause
+#import "theme.typ": hidden-theme
+
+#show: hidden-theme.with(bibliography: "references.bib")
+
+= A sourced slide
+
+Typst is a programmable typesetting system. @typst
+
+#pause
+
+Touying provides presentation tools for Typst.
+#cite(<touying>)
+```
+
+Define the citation keys in `references.bib`, for example:
+
+```bibtex
+@online{typst,
+  author = {{Typst}},
+  title = {Typst Documentation},
+  url = {https://typst.app/docs/},
+}
+@online{touying,
+  author = {{Touying contributors}},
+  title = {Touying Documentation},
+  url = {https://touying-typ.github.io/},
+}
+```
+
+Citations leave no inline number. Each slide collects its sources at the bottom
+left as `[1] [2]`, separated by spaces, in the body font (Roboto Mono) at 14pt.
+Repeated citations appear once per slide; a source keeps its number throughout
+the deck. A citation after `#pause` appears when its content is revealed. Cover
+citations appear at the bottom right, beside the author, without a slide number.
+The citation footer reserves room for two rows when a bibliography is configured.
+
+The theme automatically appends **Bibliography** slides with IEEE references for
+the cited sources, continuing onto additional numbered slides as needed. Uncited
+entries are omitted, and decks without citations get no bibliography slides.
+Do not add a separate `#bibliography(...)` call. File paths are relative to
+`theme.typ`; pass an array of paths to use multiple bibliography files. Typst
+reports an error if a citation key is missing from the bibliography.
+
+Run the citation regression checks with `python3 tests/test_citations.py` (requires
+Typst and Ghostscript's `gs`).
+
 Default slides are numbered automatically in the bottom-right corner, using the
 body font (Roboto Mono) at 14pt in gray. Numbering starts at 1 on the first default
 slide; all frames revealed with `#pause` keep that slide's number. The cover has
-no number and does not advance the count. Only `hidden-slide` adds the number
-footer. The counter advances by default (`freeze-slide-counter: false`, Touying's
+no number and does not advance the count. Normal slides and generated bibliography
+slides add the number footer. The counter advances by default (`freeze-slide-counter: false`, Touying's
 default); the cover explicitly sets `freeze-slide-counter: true`. Future special
 slide types, such as an ending slide, should also set
 `config-common(freeze-slide-counter: true)` to stay out of the count.

@@ -1,7 +1,7 @@
 #import "@preview/touying:0.7.4": pause
 #import "theme.typ": hidden-theme, cover-slide, fixed-image, fixed-content
 
-#show: hidden-theme
+#show: hidden-theme.with(bibliography: "references.bib")
 
 #cover-slide(
   "Challenge accepted",
@@ -148,6 +148,8 @@ templates
 
 \> Wanted to learn something new
 
+#cite(<typst>)
+
 = Typst
 
 #fixed-image("assets/presentation/typst_syntax.png", x: 100pt, y:120pt, width: 500pt)
@@ -216,6 +218,20 @@ templates
 ]
 
 = Steps and features
+
+\> Cite sources with `@key` or `#cite(<key>)`.
+
+#cite(<typst>)
+
+#pause
+
+\> Citation numbers appear at the bottom of each slide.
+
+#cite(<touying>)
+
+#pause
+
+\> Bibliography slides are generated automatically at the end.
 
 = Improvements
 
