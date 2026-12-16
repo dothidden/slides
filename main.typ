@@ -1,5 +1,5 @@
 #import "@preview/touying:0.7.4": pause
-#import "theme.typ": hidden-theme, cover-slide, fixed-image, fixed-content
+#import "theme.typ": hidden-theme, cover-slide, closing-slide, fixed-image, fixed-content
 
 #show: hidden-theme.with(bibliography: "references.bib", christmas: true)
 
@@ -289,3 +289,4 @@ templates
 
 \> However, it's really surprising how close you can really mimic the presentation theme with just markup languages and assets
 
+#closing-slide("Thanks for coming", subtitle: "Merry Christmas!")

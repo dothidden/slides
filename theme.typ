@@ -163,6 +163,18 @@
 #let title-size = 54pt
 #let title-spacing = 10pt
 #let subtitle-gap = 12pt
+#let cover-background(self) = box(width: slide-width, height: slide-height, {
+  place(top + left, image(
+    "assets/cover.png",
+    width: slide-width,
+    height: slide-height,
+    fit: "stretch",
+  ))
+  if self.store.christmas {
+    place(top + left, christmas-background)
+  }
+})
+
 #let cover-slide(
   title,
   subtitle: none,
@@ -171,17 +183,7 @@
     let self = utils.merge-dicts(self, config-common(freeze-slide-counter: true))
     let page = config-page(
       margin: 0pt,
-      background: box(width: slide-width, height: slide-height, {
-        place(top + left, image(
-          "assets/cover.png",
-          width: slide-width,
-          height: slide-height,
-          fit: "stretch",
-        ))
-        if self.store.christmas {
-          place(top + left, christmas-background)
-        }
-      }),
+      background: cover-background(self),
     )
     let content = {
       place(center + horizon, block(width: 100%, {
@@ -238,6 +240,53 @@
       )
     }
     touying-slide(self: self, config: page, content)
+})
+
+// A personalized farewell, followed by any automatically generated references.
+#let closing-slide(title, subtitle: none) = touying-slide-wrapper(self => {
+  touying-slide(
+    self: self,
+    config: utils.merge-dicts(
+      config-common(freeze-slide-counter: true),
+      config-page(
+        margin: 0pt,
+        header: [],
+        footer: [],
+        background: cover-background(self),
+      ),
+    ),
+    {
+      place(center + horizon, dy: -22.5pt,
+        block(width: slide-width - 64pt, align(center, {
+          set par(spacing: title-spacing)
+          text(
+            font: heading-font,
+            size: title-size,
+            fill: heading-red,
+            top-edge: "bounds",
+            bottom-edge: "bounds",
+            title,
+          )
+          if subtitle != none {
+            place(
+              bottom + center,
+              dy: subtitle-gap,
+              block(height: 0pt, align(top,
+                text(
+                  size: 23pt,
+                  fill: cover-pink,
+                  top-edge: "bounds",
+                  bottom-edge: "bounds",
+                  subtitle,
+                ),
+              )),
+            )
+          }
+        })),
+      )
+      place(bottom + center, image("assets/hidden-logo.png", width: 170pt))
+    },
+  )
 })
 
 #let hidden-header(self) = {

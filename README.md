@@ -25,6 +25,37 @@ Combine it with other theme options as needed:
 #show: hidden-theme.with(christmas: true, bibliography: "references.bib")
 ```
 
+To finish the talk with a personalized message, import `closing-slide` and call it
+after your last content slide:
+
+```typst
+#import "theme.typ": hidden-theme, cover-slide, closing-slide
+
+#show: hidden-theme.with(christmas: true)
+
+#cover-slide("My talk", author: "Mega")
+
+= Final thoughts
+
+Thanks for listening.
+
+#closing-slide("Thanks for coming")
+```
+
+Add an optional subheading with `subtitle`, using the opening slide's pink text
+and spacing:
+
+```typst
+#closing-slide("Thanks for coming", subtitle: "Questions?")
+```
+
+The closing slide uses the opening slide's background, a large red heading, and
+the .hidden logo below it, matching the reference presentation. `subtitle` defaults
+to `none`. It has no author or slide number, and does not advance the slide counter.
+It inherits the theme's `christmas` option. Pass a string or Typst content for the heading, such as
+`#closing-slide[See you next time!]`. When citations are used, the automatically
+generated bibliography follows the closing slide, as in the reference deck.
+
 To enable citations, give the theme a BibLaTeX (`.bib`) or Hayagriva
 (`.yaml`/`.yml`) bibliography file:
 
@@ -78,11 +109,11 @@ Typst and Ghostscript's `gs`).
 
 Default slides are numbered automatically in the bottom-right corner, using the
 body font (Roboto Mono) at 14pt in gray. Numbering starts at 1 on the first default
-slide; all frames revealed with `#pause` keep that slide's number. The cover has
-no number and does not advance the count. Normal slides and generated bibliography
+slide; all frames revealed with `#pause` keep that slide's number. The cover and
+closing slide have no number and do not advance the count. Normal and bibliography
 slides add the number footer. The counter advances by default (`freeze-slide-counter: false`, Touying's
-default); the cover explicitly sets `freeze-slide-counter: true`. Future special
-slide types, such as an ending slide, should also set
+default); the cover and closing slide explicitly set `freeze-slide-counter: true`.
+Future special slide types should also set
 `config-common(freeze-slide-counter: true)` to stay out of the count.
 
 To position text or other Typst content, import `fixed-content` from `theme.typ`.
