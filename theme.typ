@@ -24,16 +24,15 @@
 )
 
 
-// Images are positioned from the slide's top-left corner, including margins.
+// Content is positioned from the slide's top-left corner, including margins.
 // Use at the top level of a slide; later calls paint over earlier ones.
-#let fixed-image(
-  source,
+#let fixed-content(
   x: 0pt,
   y: 0pt,
   width: auto,
-  height: auto,
-  fit: "contain",
-  alt: none,
+  angle: 0deg,
+  origin: top + left,
+  body,
 ) = context {
   let margin = page.margin
   let inset(side, axis) = if type(margin) == dictionary {
@@ -45,9 +44,23 @@
     top + left,
     dx: x - inset("left", "x"),
     dy: y - inset("top", "y"),
-    image(source, width: width, height: height, fit: fit, alt: alt),
+    rotate(angle, origin: origin, box(width: width, body)),
   )
 }
+
+#let fixed-image(
+  source,
+  x: 0pt,
+  y: 0pt,
+  width: auto,
+  height: auto,
+  fit: "contain",
+  alt: none,
+) = fixed-content(
+  x: x,
+  y: y,
+  image(source, width: width, height: height, fit: fit, alt: alt),
+)
 
 
 // ┌─────────────┐

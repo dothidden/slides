@@ -1,5 +1,5 @@
 #import "@preview/touying:0.7.4": pause
-#import "theme.typ": hidden-theme, cover-slide, fixed-image
+#import "theme.typ": hidden-theme, cover-slide, fixed-image, fixed-content
 
 #show: hidden-theme
 
@@ -46,7 +46,7 @@
 
 #pause
 
-\> I'm rewriting presentation in Rust
+\> I'm rewriting the presentation in Rust
 
 #fixed-image("assets/presentation/hp-rust.webp", x: 500pt, y: 100pt)
 
@@ -203,11 +203,17 @@ templates
 
 #pause 
 
-\> Ability to place text anywhere on the page 
+
+#fixed-content(x: 120pt, y: 200pt)[
+  \> Ability to place text anywhere on the page 
+]
+
 
 #pause 
 
-\> And rotated in any direction
+#fixed-content(x: 70pt, y: 230pt, angle: 25deg)[
+  \> And rotated in any direction
+]
 
 = Improvements
 

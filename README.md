@@ -6,6 +6,47 @@ Build with the bundled fonts:
 typst compile --font-path fonts main.typ
 ```
 
+To position text or other Typst content, import `fixed-content` from `theme.typ`.
+Coordinates `x` and `y` locate the content box's top-left corner from the slide's
+top-left corner, including margins, on a 720pt × 405pt canvas. Placed content
+overlays the slide without reserving space in the normal layout. Call the helper
+at the top level of the slide, outside boxes, grids, or columns.
+
+```typst
+#import "@preview/touying:0.7.4": pause
+#import "theme.typ": hidden-theme, fixed-content
+
+#show: hidden-theme
+
+= Freely positioned text
+
+This text stays in the normal layout.
+
+#fixed-content(x: 80pt, y: 150pt, width: 300pt)[
+  This is a freely positioned *text box*.
+]
+
+#pause
+#fixed-content(x: 470pt, y: 230pt, width: 180pt, angle: -15deg)[
+  #text(size: 28pt, fill: red)[Challenge accepted!]
+]
+```
+
+`x` and `y` default to `0pt`. Set `width` to control text wrapping; the default
+`auto` fits the content within the available container width. Height grows with
+the content. Text inherits the theme's font, size, and color; use normal Typst
+markup and `text` to override them inside the content.
+
+`angle` defaults to `0deg`. Rotation uses `origin: top + left` by default, keeping
+that corner at `(x, y)`. Set `origin: center + horizon` to rotate around the box's
+center instead. Coordinates refer to the unrotated box; rotation does not change
+its layout bounds. Content may extend beyond the slide if positioned or rotated
+past its edges.
+
+Use `#pause` before a call to reveal it on the next frame. Earlier placed content
+stays visible, and later calls paint over earlier ones where they overlap. A new
+`= Heading` starts a slide without the previous slide's placed content.
+
 To position an image, import `fixed-image` from `theme.typ`. Coordinates `x` and
 `y` locate the image's top-left corner from the slide's top-left corner, on a
 720pt × 405pt canvas. Images overlay the content without moving the text.
