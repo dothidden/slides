@@ -6,6 +6,25 @@ Build with the bundled fonts:
 typst compile --font-path fonts main.typ
 ```
 
+To enable Christmas decorations, pass `christmas: true` to the theme:
+
+```typst
+#import "theme.typ": hidden-theme
+
+#show: hidden-theme.with(christmas: true)
+```
+
+The option defaults to `false`. When enabled, pale blue snowflakes decorate the
+left and right edges behind the slide content, including the cover, all `#pause`
+frames, and generated bibliography slides. The borders use the transparent assets
+from the [reference Christmas presentation](https://docs.google.com/presentation/d/1Cv9lDYRytV3TK_tpb7SphYoGr3_i7zO6ftJagtowLr4/edit).
+
+Combine it with other theme options as needed:
+
+```typst
+#show: hidden-theme.with(christmas: true, bibliography: "references.bib")
+```
+
 To enable citations, give the theme a BibLaTeX (`.bib`) or Hayagriva
 (`.yaml`/`.yml`) bibliography file:
 

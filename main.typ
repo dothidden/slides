@@ -1,7 +1,7 @@
 #import "@preview/touying:0.7.4": pause
 #import "theme.typ": hidden-theme, cover-slide, fixed-image, fixed-content
 
-#show: hidden-theme.with(bibliography: "references.bib")
+#show: hidden-theme.with(bibliography: "references.bib", christmas: true)
 
 #cover-slide(
   "Challenge accepted",
@@ -233,8 +233,59 @@ templates
 
 \> Bibliography slides are generated automatically at the end.
 
-= Improvements
+#pause 
 
-+ Typst doesn't support urls for image embedding, so every image should be downloaded
-+ Make `#pause` optional
-+ Remove image from a slide
+\> Christmas-themed assets for Lightning Talks ⚡🎄
+
+= Development process 
+
+\> This theme has been created with the use of AI tools. 
+
+#pause
+
+\> I have never used typst before this and, in my defense, it's a pretty difficult first project.
+
+#pause 
+
+\> However, a human in the loop was definitely needed for this 
+
+#pause 
+
+\> Don't trust me? 
+
+= Vibecoded prototype vs final code
+
+\> This is how the numbering system was initially implemented
+
+#fixed-image("assets/presentation/vibecode_numbers.png", x: 100pt, y:140pt, width: 500pt)
+
+= Vibecoded prototype vs final code 
+
+\> Versus the final implementation
+
+#fixed-image("assets/presentation/final_numbering.png", x: 100pt, y:140pt, width: 500pt)
+
+= Takeaways
+
+\> Major issues: 
++ *no GIF support*
++ *no url support for image embedding*
++ *more difficult to place images wherever you want* (surprise)
+
+#pause
+
+\> Major advantages:
++ *slide numbering is superior to Google Slides*
++ *BibTeX-like bibliography is amazing*
++ *Christmas theme setup with just 1 boolean parameter*
+
+= Takeaways 
+
+\> It was a fun project for this talk 
+
+\> I don't believe this will be used at a serious level
+
+\> Unless someone wants to put in the effort to somehow make it amazingly easy to use 
+
+\> However, it's really surprising how close you can really mimic the presentation theme with just markup languages and assets
+

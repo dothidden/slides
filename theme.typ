@@ -1,4 +1,4 @@
-#import "@preview/touying:0.7.4": config-colors, config-common, config-methods, config-page, touying-slide, touying-slide-wrapper, touying-slides, utils
+#import "@preview/touying:0.7.4": config-colors, config-common, config-methods, config-page, config-store, touying-slide, touying-slide-wrapper, touying-slides, utils
 
 #let slide-width = 720pt
 #let slide-height = 405pt
@@ -8,6 +8,12 @@
 #let number-gray = rgb("#666666")
 #let heading-font = "Alfa Slab One"
 #let body-font = "Roboto Mono"
+
+// Transparent borders from the reference Christmas deck, faded toward the body.
+#let christmas-background = box(width: slide-width, height: slide-height, {
+  place(top + left, image("assets/christmas/snowflakes-left.png", height: slide-height))
+  place(top + right, image("assets/christmas/snowflakes-right.png", height: slide-height))
+})
 
 
 // ┌─────────────────┐
@@ -165,12 +171,17 @@
     let self = utils.merge-dicts(self, config-common(freeze-slide-counter: true))
     let page = config-page(
       margin: 0pt,
-      background: image(
-        "assets/cover.png",
-        width: slide-width,
-        height: slide-height,
-        fit: "stretch"
-      )
+      background: box(width: slide-width, height: slide-height, {
+        place(top + left, image(
+          "assets/cover.png",
+          width: slide-width,
+          height: slide-height,
+          fit: "stretch",
+        ))
+        if self.store.christmas {
+          place(top + left, christmas-background)
+        }
+      }),
     )
     let content = {
       place(center + horizon, block(width: 100%, {
@@ -242,7 +253,7 @@
   }
 }
 
-#let hidden-theme(bibliography: none, ..options, body) = {
+#let hidden-theme(bibliography: none, christmas: false, ..options, body) = {
   show: touying-slides.with(
     config-page(
       width: slide-width,
@@ -255,7 +266,9 @@
       footer-descent: 100% - 24.5pt,
       fill: white,
       header: hidden-header,
+      background: if christmas { christmas-background } else { none },
     ),
+    config-store(christmas: christmas),
     config-common(
       slide-level: 1,
       slide-fn: hidden-slide,
