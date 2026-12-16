@@ -284,7 +284,15 @@
           }
         })),
       )
-      place(bottom + center, image("assets/hidden-logo.png", width: 170pt))
+      place(bottom + center, box(width: 170pt, height: 170pt, {
+        place(top + left, image("assets/hidden-logo.png", width: 170pt))
+        if self.store.christmas {
+          // The brim sits on the spider's head, between its raised legs.
+          place(top + center, dx: 3pt, dy: 25pt,
+            image("assets/christmas/santa-hat.png", width: 36pt),
+          )
+        }
+      }))
     },
   )
 })

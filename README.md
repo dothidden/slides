@@ -52,7 +52,9 @@ and spacing:
 The closing slide uses the opening slide's background, a large red heading, and
 the .hidden logo below it, matching the reference presentation. `subtitle` defaults
 to `none`. It has no author or slide number, and does not advance the slide counter.
-It inherits the theme's `christmas` option. Pass a string or Typst content for the heading, such as
+It inherits the theme's `christmas` option, which also adds a Santa hat to the
+spider using `assets/christmas/santa-hat.png` from the reference deck.
+Pass a string or Typst content for the heading, such as
 `#closing-slide[See you next time!]`. When citations are used, the automatically
 generated bibliography follows the closing slide, as in the reference deck.
 
